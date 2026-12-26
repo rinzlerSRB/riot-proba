@@ -9,6 +9,10 @@
   <!-- Ova stranica se prikazuje na bilo kojoj adresi, pa putanje računa sama: na GitHub Pages sajt stoji u podfolderu. -->
   <script>
     window.osnova = /\.github\.io$/.test(location.hostname) ? '/' + location.pathname.split('/')[1] + '/' : '/';
+    // Jezik: engleski na adresama /en/... i kad je posetilac ranije izabrao ENG
+    window.en = location.pathname.indexOf(osnova + 'en/') === 0;
+    try { en = en || localStorage.getItem('jezik') === 'en'; } catch (e) {}
+    if (en) { document.documentElement.lang = 'en'; document.title = 'This shot is missing | 1na1 sa Riotom'; }
     document.write('<style>@font-face{font-family:Anton;src:url("' + osnova + 'fontovi/anton-latin-400-normal.woff2") format("woff2")}@font-face{font-family:Archivo;font-weight:100 900;src:url("' + osnova + 'fontovi/archivo-latin-wght-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+2000-206F}@font-face{font-family:Archivo;font-weight:100 900;src:url("' + osnova + 'fontovi/archivo-latin-ext-wght-normal.woff2") format("woff2");unicode-range:U+0100-02BA}</style>');
   </script>
   <style>
@@ -30,8 +34,11 @@
   </style>
 </head>
 <body>
-  <main class="okvir"><i></i><i></i><i></i><i></i><h1><span>Ovog kadra</span> <span>nema.</span></h1></main>
-  <div class="dno"><p>Stranica koju tražiš ne postoji ili je pomerena.</p><a href="/" id="pocetak">Nazad na početak</a></div>
-  <script>document.getElementById('pocetak').href = osnova;</script>
+  <main class="okvir"><i></i><i></i><i></i><i></i><h1><span data-en="This shot">Ovog kadra</span> <span data-en="is missing.">nema.</span></h1></main>
+  <div class="dno"><p data-en="The page you’re looking for doesn’t exist or has been moved.">Stranica koju tražiš ne postoji ili je pomerena.</p><a href="/" id="pocetak" data-en="Back to the homepage">Nazad na početak</a></div>
+  <script>
+    document.getElementById('pocetak').href = osnova + (en ? 'en/' : '');
+    if (en) document.querySelectorAll('[data-en]').forEach(function (x) { x.textContent = x.getAttribute('data-en'); });
+  </script>
 </body>
 </html>
