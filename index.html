@@ -1,49 +1,81 @@
 <!doctype html>
 <html lang="sr-Latn">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#0a0a0a">
-<title>3D proba za telefon</title>
-<link rel="icon" href="data:,">
-  <script type="module" crossorigin src="./assets/index-CzpxKg4g.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-Dnnqmp76.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mentorstvo za snimanje i montažu u Kragujevcu | 1na1 sa Riotom</title>
+  <meta name="description" content="Radi sa mnom 1na1 na svom sadržaju. Nauči da pripremiš ideju, postaviš svetlo, snimiš i montiraš video — uz AI tamo gde ti štedi vreme.">
+  <meta name="theme-color" content="#0a0a0a">
+  <!-- Demo dok klijent ne odobri: ne sme na produkciju. canonical, OG i JSON-LD se dodaju uz pravi domen. -->
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="icon" href="./slike/znak.webp" type="image/webp">
+  <link rel="preload" href="./fontovi/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./fontovi/archivo-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <script type="module" crossorigin src="./assets/index-BQ5zAyMv.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DZWibThn.css">
 </head>
 <body>
-<canvas id="scena" aria-hidden="true"></canvas>
+  <a class="skip-link" href="#svetlo">Preskoči uvod</a>
+  <canvas class="gl" data-gl data-antialias aria-hidden="true"></canvas>
 
-<h1 id="naslov"><span class="n1">Od ideje</span> <span class="n2">do tvog videa.</span></h1>
-<h2 id="zid"><span>Bolji</span> <span>snimak</span></h2>
+  <header class="zaglavlje">
+    <a class="znak" href="#top"><img src="./slike/znak.webp" width="160" height="164" alt="1na1 sa Riotom, početak"></a>
+    <nav class="meni" id="meni" aria-label="Glavni meni">
+      <a href="#mentorstvo">Mentorstvo</a>
+      <a href="#polaznici">Polaznici</a>
+      <a href="#paketi">Paketi</a>
+      <a href="#pitanja">Pitanja</a>
+      <a href="#engleski" lang="en">English</a>
+    </nav>
+    <a class="prijavi" href="#prijava">Prijavi se</a>
+    <button class="meni-dugme" type="button" data-nav-toggle aria-expanded="false" aria-controls="meni" aria-label="Meni">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg>
+    </button>
+  </header>
 
-<main id="staza"></main>
+  <main id="main">
+    <!-- PRIČA: jedan ekran koji stoji dok skrol vodi 3D (src/gl/scenes/prica.js) i tekst (src/motion/prica.js).
+         Vreme svih delova je na jednom mestu: src/gl/prica/vreme.js. -->
+    <div class="prica" id="top" data-scene="prica" data-prica>
+      <span class="prica__mera" data-mera aria-hidden="true"></span>
+      <div class="prica__ekran" data-ekran>
+        <section class="uvod" aria-labelledby="naslov">
+          <picture class="slika slika--kofer">
+            <source media="(max-aspect-ratio: 1/1)" srcset="slike/kofer-tel.webp" width="1400" height="2200">
+            <img src="./slike/kofer-rac.webp" width="2200" height="1300" alt="" fetchpriority="high">
+          </picture>
+          <div class="uvod__sloj" data-deo="uvod">
+            <h1 id="naslov"><span class="uvod__a"><span>Od</span> <span>ideje</span></span> <span class="uvod__b"><span>do</span> <span>tvog</span> <span>videa.</span></span></h1>
+            <div class="okvir" data-okvir aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <p class="uvod__opis">Radi sa mnom 1na1 na svom sadržaju. Nauči da pripremiš ideju, postaviš svetlo, snimiš i montiraš video — uz AI tamo gde ti štedi vreme.</p>
+            <div class="uvod__akcije">
+              <a class="glavno" href="#prijava">Pošalji prijavu</a>
+              <a class="video" href="https://player.vimeo.com/video/1161656075" target="_blank" rel="noopener" data-video="Pogledaj kako radimo">
+                <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1.5v13l11-6.5z"/></svg><span>Pogledaj kako radimo, 1:04</span>
+              </a>
+            </div>
+          </div>
+        </section>
 
-<section id="merac" aria-label="Merač brzine">
-  <p id="poruka" role="status">Učitavam 3D…</p>
-  <div class="veliko">
-    <p><b id="fps">–</b> FPS sada</p>
-    <p><b id="min">–</b> najniži FPS</p>
-  </div>
-  <dl>
-    <div><dt>Rezolucija</dt><dd id="rez">–</dd></div>
-    <div><dt>Pregledač</dt><dd id="preg">–</dd></div>
-    <div><dt>Telefon</dt><dd id="tel">–</dd></div>
-    <div><dt>Verzija</dt><dd id="ver">–</dd></div>
-  </dl>
-  <div id="vise" hidden>
-    <table>
-      <thead><tr><th scope="col">Deo</th><th scope="col">Prosek</th><th scope="col">Najniži</th><th scope="col">Najduži kadar</th></tr></thead>
-      <tbody id="delovi"></tbody>
-    </table>
-    <p id="teret"></p>
-    <div class="red" id="opcije"></div>
-  </div>
-  <div class="red">
-    <button id="auto" type="button" class="glavno">Izmeri sam</button>
-    <button id="reset" type="button">Ispočetka</button>
-    <button id="otvori" type="button" aria-expanded="false" aria-controls="vise">Detalji</button>
-    <button id="sakrij" type="button">Sakrij</button>
-  </div>
-</section>
+        <section class="svetlo" aria-labelledby="bolji-snimak">
+          <picture class="slika slika--studio">
+            <source media="(max-aspect-ratio: 1/1)" srcset="slike/studio-tel.webp" width="786" height="1704">
+            <img src="./slike/studio-rac.webp" width="1920" height="1200" alt="" loading="lazy">
+          </picture>
+          <h2 class="zid" id="bolji-snimak" data-zid><span>Bolji</span> <span>snimak</span></h2>
+          <p class="svetlo__tekst svetlo__recenica" data-deo="recenica">Isti kadar. Isto mesto. Menja se samo svetlo.</p>
+          <p class="svetlo__tekst svetlo__tekst--tamno" data-deo="pasus">Postavi svetlo za lice ili proizvod. Izaberi kadar, ekspoziciju i zvuk, pa snimi materijal koji možeš smisleno da montiraš.</p>
+        </section>
+      </div>
+      <span class="sidro" id="svetlo" style="--na: 6.1"></span>
+    </div>
+    <section class="proba-kraj" id="prijava" aria-labelledby="kraj-naslov">
+      <h2 id="kraj-naslov">Ovde se proba završava.</h2>
+      <p>Prijava, paketi, polaznici i pitanja još nisu napravljeni, pa sva dugmad za sada vode ovde. Ova stranica ništa ne šalje.</p>
+      <p><a href="#top">Nazad na početak</a></p>
+      <span id="mentorstvo"></span><span id="polaznici"></span><span id="paketi"></span><span id="pitanja"></span><span id="engleski"></span>
+    </section>
+
+  </main>
 </body>
 </html>
