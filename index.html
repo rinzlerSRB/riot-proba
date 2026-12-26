@@ -10,12 +10,12 @@
   <meta name="robots" content="noindex,nofollow">
   <link rel="icon" href="./slike/znak.webp" type="image/webp">
   <link rel="preload" href="./fontovi/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="./fontovi/archivo-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <script type="module" crossorigin src="./assets/index-BQ5zAyMv.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DZWibThn.css">
+  <link rel="preload" href="./fontovi/archivo-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <script type="module" crossorigin src="./assets/index-CE8qwnoF.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-UghV9gwz.css">
 </head>
 <body>
-  <a class="skip-link" href="#svetlo">Preskoči uvod</a>
+  <a class="skip-link" href="#mentorstvo">Preskoči uvod</a>
   <canvas class="gl" data-gl data-antialias aria-hidden="true"></canvas>
 
   <header class="zaglavlje">
@@ -24,12 +24,12 @@
       <a href="#mentorstvo">Mentorstvo</a>
       <a href="#polaznici">Polaznici</a>
       <a href="#paketi">Paketi</a>
+      <a href="#proces">Proces</a>
       <a href="#pitanja">Pitanja</a>
-      <a href="#engleski" lang="en">English</a>
     </nav>
     <a class="prijavi" href="#prijava">Prijavi se</a>
     <button class="meni-dugme" type="button" data-nav-toggle aria-expanded="false" aria-controls="meni" aria-label="Meni">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg>
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h18"/><path d="M3 16h18"/></svg>
     </button>
   </header>
 
@@ -39,8 +39,8 @@
     <div class="prica" id="top" data-scene="prica" data-prica>
       <span class="prica__mera" data-mera aria-hidden="true"></span>
       <div class="prica__ekran" data-ekran>
-        <section class="uvod" aria-labelledby="naslov">
-          <picture class="slika slika--kofer">
+        <section class="uvod" data-tema="tamna" aria-labelledby="naslov">
+          <picture class="slika slika--kofer" data-slika="kofer">
             <source media="(max-aspect-ratio: 1/1)" srcset="slike/kofer-tel.webp" width="1400" height="2200">
             <img src="./slike/kofer-rac.webp" width="2200" height="1300" alt="" fetchpriority="high">
           </picture>
@@ -57,8 +57,23 @@
           </div>
         </section>
 
-        <section class="svetlo" aria-labelledby="bolji-snimak">
-          <picture class="slika slika--studio">
+        <section class="scena" data-tema="tamna" aria-labelledby="ideja-naslov">
+          <picture class="slika slika--puna" data-slika="ideja">
+            <source media="(max-aspect-ratio: 1/1)" srcset="slike/ideja-tel.webp" width="786" height="1704">
+            <img src="./slike/ideja-rac.webp" width="1920" height="1200" alt="" loading="lazy">
+          </picture>
+          <div class="ideja" data-deo="ideja">
+            <h2 id="ideja-naslov">Radimo na onome što tebi treba.</h2>
+            <div class="ideja__koraci">
+              <div><h3>Dijagnostika</h3><p>Pregledamo tvoj video, opremu i način rada. Biramo problem koji prvo rešavamo.</p></div>
+              <div><h3>Produkcija</h3><p>Postavljaš kadar, snimaš i montiraš. Dobijaš korekciju dok radiš, uz objašnjenje svake odluke.</p></div>
+              <div><h3>Samostalan rad</h3><p>Razlažemo postupak na korake koje možeš da ponoviš sa svojom opremom.</p></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="svetlo" data-tema="svetla" aria-labelledby="bolji-snimak">
+          <picture class="slika slika--studio" data-slika="studio">
             <source media="(max-aspect-ratio: 1/1)" srcset="slike/studio-tel.webp" width="786" height="1704">
             <img src="./slike/studio-rac.webp" width="1920" height="1200" alt="" loading="lazy">
           </picture>
@@ -66,16 +81,236 @@
           <p class="svetlo__tekst svetlo__recenica" data-deo="recenica">Isti kadar. Isto mesto. Menja se samo svetlo.</p>
           <p class="svetlo__tekst svetlo__tekst--tamno" data-deo="pasus">Postavi svetlo za lice ili proizvod. Izaberi kadar, ekspoziciju i zvuk, pa snimi materijal koji možeš smisleno da montiraš.</p>
         </section>
+
+        <section class="scena scena--svetla" data-tema="svetla" aria-labelledby="kadar-naslov">
+          <picture class="slika slika--puna" data-slika="kadar">
+            <source media="(max-aspect-ratio: 1/1)" srcset="slike/kadar-tel.webp" width="786" height="1704">
+            <img src="./slike/kadar-rac.webp" width="1920" height="1200" alt="" loading="lazy">
+          </picture>
+          <div class="trazilo" data-trazilo aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <div class="scena__tekst scena__tekst--gore" data-deo="kadar">
+            <h2 id="kadar-naslov">Izaberi kadar</h2>
+            <p>Izoštri ono što gledalac treba da vidi.</p>
+          </div>
+        </section>
+
+        <section class="scena scena--svetla" data-tema="svetla" aria-labelledby="zvuk-naslov">
+          <picture class="slika slika--puna" data-slika="zvuk">
+            <source media="(max-aspect-ratio: 1/1)" srcset="slike/zvuk-tel.webp" width="786" height="1704">
+            <img src="./slike/zvuk-rac.webp" width="1920" height="1200" alt="" loading="lazy">
+          </picture>
+          <div class="scena__tekst" data-deo="zvuk">
+            <h2 id="zvuk-naslov">Izaberi zvuk</h2>
+            <p>Svaki deo ima razlog. Krzno nije ukras: služi za vetar, a unutra se skida.</p>
+          </div>
+        </section>
+
+        <section class="scena scena--svetla" data-tema="svetla" aria-labelledby="prica-naslov">
+          <picture class="slika slika--puna" data-slika="montaza">
+            <source media="(max-aspect-ratio: 1/1)" srcset="slike/montaza-tel.webp" width="786" height="1704">
+            <img src="./slike/montaza-rac.webp" width="1920" height="1200" alt="" loading="lazy">
+          </picture>
+          <div class="montaza" data-deo="montaza">
+            <div><h2 id="prica-naslov">Jasnija priča</h2><p>Pretvori temu u scenario, odluči šta publika treba da vidi i složi montažu koja drži pažnju. Osmisli format koji možeš ponovo da snimiš.</p></div>
+            <div><h2>AI za content</h2><p>Na primer: od tvog briefa razvijamo ideju, proveravamo scenario, pravimo plan kadrova i prilagođavamo snimljeni sadržaj za više objava. Ti biraš šta ima smisla.</p></div>
+          </div>
+        </section>
+
+        <section class="scena scena--svetla polaznici" data-tema="svetla" aria-labelledby="polaznici-naslov">
+          <picture class="slika slika--puna" data-slika="prvi">
+            <source media="(max-aspect-ratio: 1/1)" srcset="slike/prvi-tel.webp" width="786" height="1704">
+            <img src="./slike/prvi-rac.webp" width="1920" height="1200" alt="" loading="lazy">
+          </picture>
+          <h2 class="polaznici__naslov" id="polaznici-naslov" data-deo="polaznici"><span>Različiti ljudi.</span> <span>Konkretan rad.</span></h2>
+          <div class="scena__tekst polaznik" data-deo="prvi">
+            <h3>Miloš Gašović</h3>
+            <p>Novinar koji je želeo da savlada kameru, kadar, kratke videe i postavku za podcast. Radili smo osnove snimanja i izbor opreme za njegove intervjue i vlogove.</p>
+            <a class="video" href="https://www.youtube.com/watch?v=QttyvLct1CQ" target="_blank" rel="noopener" data-video="Miloš Gašović, video sa mentorstva" data-plejer="https://www.youtube-nocookie.com/embed/QttyvLct1CQ">
+              <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1.5v13l11-6.5z"/></svg><span>Pogledaj video sa mentorstva</span>
+            </a>
+          </div>
+        </section>
+
+        <section class="scena scena--svetla polaznici" data-tema="svetla" aria-label="Miloš Paković">
+          <picture class="slika slika--puna" data-slika="drugi">
+            <source media="(max-aspect-ratio: 1/1)" srcset="slike/drugi-tel.webp" width="786" height="1704">
+            <img src="./slike/drugi-rac.webp" width="1920" height="1200" alt="" loading="lazy">
+          </picture>
+          <div class="scena__tekst polaznik polaznik--levo" data-deo="drugi">
+            <h3>Miloš Paković</h3>
+            <p>Došao je sa osnovama montaže. Vežbali smo kameru, svetlo i zvuk, a zatim je uz moje usmeravanje snimio Reel u lokalnom kafiću svojim iPhone-om 15.</p>
+            <a class="video" href="https://www.youtube.com/watch?v=yo3GxAzNPTE" target="_blank" rel="noopener" data-video="Miloš Paković, video sa mentorstva" data-plejer="https://www.youtube-nocookie.com/embed/yo3GxAzNPTE">
+              <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1.5v13l11-6.5z"/></svg><span>Pogledaj video sa mentorstva</span>
+            </a>
+          </div>
+        </section>
       </div>
-      <span class="sidro" id="svetlo" style="--na: 6.1"></span>
+      <!-- Sidra stoje u mirnim položajima (vreme.js). Bez žive priče vode na istu sekciju. -->
+      <span class="sidro" id="mentorstvo" data-sidro="ideja"><span id="mentorship"></span></span>
+      <span class="sidro" id="svetlo" data-sidro="pasus"></span>
+      <span class="sidro" id="polaznici" data-sidro="prvi"></span>
     </div>
-    <section class="proba-kraj" id="prijava" aria-labelledby="kraj-naslov">
-      <h2 id="kraj-naslov">Ovde se proba završava.</h2>
-      <p>Prijava, paketi, polaznici i pitanja još nisu napravljeni, pa sva dugmad za sada vode ovde. Ova stranica ništa ne šalje.</p>
-      <p><a href="#top">Nazad na početak</a></p>
-      <span id="mentorstvo"></span><span id="polaznici"></span><span id="paketi"></span><span id="pitanja"></span><span id="engleski"></span>
+    <!-- MIRNI DEO: bez 3D-a. Prva sekcija prelazi preko poslednjeg kadra kao zavesa (sections.css), ostalo je u mirno.css. -->
+    <section class="pravac" data-tema="svetla" aria-labelledby="pravac-naslov">
+      <h2 class="veliko" id="pravac-naslov" data-reveal="lines">Tvoj posao.<br>Tvoj sadržaj.</h2>
+      <div class="pravac__telo">
+        <p class="krupno">Beauty, venčanja, podcast ili lični brend. Biramo veštine koje služe tvom sadržaju.</p>
+        <p>Prvo gledamo šta već radiš i gde zapinješ. Zatim biramo konkretan projekat: Reel za tvoj posao, intervju, wedding sekvencu ili video za tvoj kanal. Tempo i zadaci prate tvoje iskustvo.</p>
+        <div>
+          <p>Primeri dokumentuju rad ovih polaznika. Tvoj program pravimo prema tvom iskustvu i cilju.</p>
+          <a class="glavno" href="#prijava">Pošalji prijavu</a>
+        </div>
+      </div>
     </section>
 
+    <section class="paketi" id="paketi" data-tema="svetla" aria-labelledby="paketi-naslov">
+      <span id="packages"></span>
+      <div class="paketi__vrh">
+        <h2 class="veliko" id="paketi-naslov" data-reveal="lines">Koliko rada<br>ti treba?</h2>
+        <p class="krupno">Obim dogovaramo prema tvom cilju.</p>
+      </div>
+      <ul class="paketi__lista">
+        <li class="paket" style="--sati: 6">
+          <p class="paket__traka" data-traka><span class="paket__broj">6</span> <span>sati</span></p>
+          <div class="paket__glava"><h3>Fokus</h3><p class="paket__cena nums"><b>720 €</b> ukupno</p></div>
+          <p class="paket__opis">Za jedan konkretan problem: svetlo, snimanje, montažu ili pripremu sadržaja uz AI.</p>
+          <ul class="paket__stavke"><li>Pregled tvog rada i izbor prioriteta</li><li>Vežba na tvom primeru</li><li>Korekcije uz objašnjenje zašto</li><li>Plan samostalne vežbe</li></ul>
+          <a class="dugme" href="#prijava" data-paket="Fokus, 6 sati, 720 €" aria-label="Prijavi se, paket Fokus">Prijavi se</a>
+        </li>
+        <li class="paket" style="--sati: 12">
+          <p class="paket__traka" data-traka><span class="paket__broj">12</span> <span>sati</span></p>
+          <div class="paket__glava"><h3>Sistem</h3><p class="paket__cena nums"><b>1.020 €</b> ukupno</p></div>
+          <p class="paket__opis">Za povezivanje ideje, snimanja i montaže kroz jedan dogovoren video projekat.</p>
+          <ul class="paket__stavke"><li>Koncept i plan kadrova</li><li>Praktičan rad sa slikom i zvukom</li><li>Montaža i analiza materijala</li><li>Postupak koji ponavljaš na sledećem videu</li></ul>
+          <a class="dugme" href="#prijava" data-paket="Sistem, 12 sati, 1.020 €" aria-label="Prijavi se, paket Sistem">Prijavi se</a>
+        </li>
+        <li class="paket" style="--sati: 16">
+          <p class="paket__traka" data-traka><span class="paket__broj">16</span> <span>sati</span> <strong>Više praktičnog rada</strong></p>
+          <div class="paket__glava"><h3>Immersion</h3><p class="paket__cena nums"><b>1.360 €</b> ukupno</p></div>
+          <p class="paket__opis">Za više prostora za vežbu i korekcije. Program prilagođavamo tvom nivou, od temelja do složenijeg projekta.</p>
+          <ul class="paket__stavke"><li>Plan prema iskustvu i projektu</li><li>Više praktičnih vežbi i korekcija</li><li>Snimanje i montaža uz mentorstvo</li><li>Prioriteti za dalji samostalni rad</li></ul>
+          <a class="dugme" href="#prijava" data-paket="Immersion, 16 sati, 1.360 €" aria-label="Prijavi se, paket Immersion">Prijavi se</a>
+        </li>
+      </ul>
+      <p class="paketi__napomena">Cene su za ukupno navedeni broj sati individualnog rada. Pre upisa dogovaramo projekat, obim i raspored. Ako ne znaš koji paket ti treba, preporučiću ga nakon prijave.</p>
+    </section>
+
+    <section class="proces" id="proces" data-tema="svetla" aria-labelledby="proces-naslov">
+      <span id="process"></span>
+      <div class="proces__vrh">
+        <h2 id="proces-naslov" data-reveal="lines">Jasan dogovor.<br>Pa rad.</h2>
+        <p>Prijava je bez obaveze i bez uplate. Lično pregledam šta ti treba, pa dogovaramo da li i kako radimo.</p>
+      </div>
+      <ol class="stepenice">
+        <li style="--i: 1" data-stepenik><span class="stepenice__broj" aria-hidden="true">1</span><h3>Prva prijava</h3><p>Kažeš mi ko si, šta radiš i gde želiš da stigneš.</p><p class="stepenice__znak">3 minuta</p></li>
+        <li style="--i: 2" data-stepenik><span class="stepenice__broj" aria-hidden="true">2</span><h3>Analiza</h3><p>Pregledam nivo, rad i cilj. Ako ima smisla, šaljem drugi detaljni upitnik.</p><p class="stepenice__znak">Lično</p></li>
+        <li style="--i: 3" data-stepenik><span class="stepenice__broj" aria-hidden="true">3</span><h3>Plan i preporuka</h3><p>Dobijaš predlog paketa, oblasti rada i ritam termina.</p><p class="stepenice__znak">Po meri</p></li>
+        <li style="--i: 4" data-stepenik><span class="stepenice__broj" aria-hidden="true">4</span><h3>Rad u studiju</h3><p>Radimo uživo na realnim problemima, sceni i projektu.</p><p class="stepenice__znak">Uživo</p></li>
+        <li style="--i: 5" data-stepenik><span class="stepenice__broj" aria-hidden="true">5</span><h3>Primena</h3><p>Sumiramo šta si savladao/la, šta još vežbaš i kako pripremaš sledeći video.</p><p class="stepenice__znak">Rezultat</p></li>
+      </ol>
+    </section>
+
+    <section class="pitanja" id="pitanja" data-tema="svetla" aria-labelledby="pitanja-naslov">
+      <span id="faq"></span>
+      <div class="pitanja__vrh">
+        <h2 id="pitanja-naslov" data-reveal="lines">Pre nego što<br>se prijaviš.</h2>
+        <p>Ono što ljudi najčešće žele da znaju pre nego što uđu u studio.</p>
+      </div>
+      <div class="pitanja__lista">
+        <details open><summary><h3>Da li je ovo kurs?</h3></summary><p>Ne. Nema snimljenih lekcija i nema generičnog programa. Radimo uživo, jedan na jedan, na onome što je tebi stvarno potrebno.</p></details>
+        <details><summary><h3>Da li moram da budem filmmaker?</h3></summary><p>Ne. Mentorstvo je za ljude koji rade kroz video: filmmakere, content creatore, stručnjake, vlasnike biznisa, podcastere i autore koji žele ozbiljniji sadržaj.</p></details>
+        <details><summary><h3>Da li je ovo AI kurs?</h3></summary><p>Ne. AI koristimo samo za content creation: razvoj ideja i scenarija, preprodukciju, varijacije i brži workflow. AI nije zamena za ukus, kameru, priču ni tvoj identitet.</p></details>
+        <details><summary><h3>Da li mogu da se prijavim kao početnik?</h3></summary><p>Možeš da pošalješ prijavu i ako tek počinješ. Za rad od temelja obično je potreban intenziv od 16 sati. Pre upisa proveravamo šta realno možemo da obradimo u tom vremenu.</p></details>
+        <details><summary><h3>Kako se bira paket?</h3></summary><p>Ne biraš ga naslepo. Posle prve prijave analiziram tvoj nivo i cilj. Zatim dobijaš detaljni upitnik, a tek onda preporuku paketa i plan rada.</p></details>
+        <details><summary><h3>Gde se mentorstvo održava?</h3></summary><p>U Riot studiju u Kragujevcu — prostoru napravljenom za rad sa svetlom, kamerom, scenom, zvukom i montažom.</p></details>
+        <details><summary><h3>Da li mogu da dođem iz drugog grada?</h3></summary><p>Da. Termine organizujemo u kompaktnom ritmu kako bi dolazak imao smisla. Tačan raspored zavisi od paketa i tvog plana rada.</p></details>
+        <details><summary><h3>Da li radimo na mojoj opremi?</h3></summary><p>Da, kada to služi cilju. Ideja nije da naučiš moj setup, nego da kontrolišeš ono što zaista koristiš i znaš šta ti sledeće treba.</p></details>
+        <details><summary><h3>Šta dobijam posle rada?</h3></summary><p>Rad na dogovorenom projektu, konkretne korekcije i smernice za dalje vežbanje. Obim zavisi od tvog nivoa i paketa. Broj pratilaca, klijenata i zarada nisu garantovani rezultat mentorstva.</p></details>
+        <details><summary><h3>Ko ne treba da se prijavi?</h3></summary><p>Ako želiš gotov video bez svog učešća, potrebna ti je produkcijska usluga. Ovde učiš kroz sopstveni rad, vežbu i direktan feedback.</p></details>
+      </div>
+    </section>
+
+    <!-- Biografija: podaci su sa riotwedding.love, viđeno 26.12.2026. Darko potvrđuje pre objave. -->
+    <section class="darko" id="darko" data-tema="tamna" aria-labelledby="darko-naslov">
+      <a class="darko__video" href="https://player.vimeo.com/video/1161656075" target="_blank" rel="noopener" data-video="Darko Riot predstavlja individualno mentorstvo">
+        <img src="./slike/darko-video.webp" width="640" height="1138" alt="Darko Riot drži dva crna kofera sa opremom" loading="lazy">
+        <span class="darko__pusti"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1.5v13l11-6.5z"/></svg><span>Pogledaj kako radimo, 1:04</span></span>
+      </a>
+      <div class="darko__telo">
+        <h2 id="darko-naslov" data-reveal="lines">Darko<br>Riot</h2>
+        <p class="krupno">Filmmaker i mentor iz Kragujevca. Radim preko 120 video projekata godišnje.</p>
+        <p>Svadbe snimam od 2017. i danas ih radim 15 do 25 godišnje. Uz njih idu muzički spotovi, reklame i prenosi uživo.</p>
+        <p>Među klijentima su Košarkaški savez Srbije, Nacionalni savez 3x3, Ambasada SAD, Woodland Resort, Mind Group i Marsh McLennan.</p>
+      </div>
+    </section>
+
+    <section class="prijava" id="prijava" data-tema="tamna" aria-labelledby="prijava-naslov">
+      <span id="application"></span>
+      <h2 class="prijava__naslov" id="prijava-naslov" data-reveal="lines"><span>Šta želiš</span> <span>da snimiš?</span></h2>
+      <div class="mesto" data-mesto>
+        <picture>
+          <source media="(max-aspect-ratio: 1/1)" srcset="slike/mesto-tel.webp" width="1000" height="1160">
+          <img src="./slike/mesto-rac.webp" width="2000" height="1300" alt="Prazna stolica u studiju, pod mekim svetlom, pored svetlećeg znaka 1NA1" loading="lazy">
+        </picture>
+        <div class="mesto__okvir" aria-hidden="true"><i></i><i></i><i></i><i></i><b>REC</b></div>
+        <p class="mesto__tekst">Ovo mesto je tvoje.</p>
+      </div>
+
+      <div class="forma" data-forma>
+        <p class="forma__demo" data-demo>Ovo je demo. Forma ništa ne šalje i ništa ne čuva.</p>
+        <p class="forma__uvod">Napiši čime se baviš, gde zapinješ i šta želiš da postigneš. Pregledaću prijavu i odgovoriti na tvoj email sa sledećim korakom.</p>
+        <div class="forma__paket" data-izabran hidden>
+          <p>Zanima te <b data-izabran-ime></b>. Paket na kraju preporučuje Darko, posle prijave.</p>
+          <button type="button" data-izabran-ukloni>Ukloni</button>
+        </div>
+        <form data-prijava novalidate>
+          <fieldset data-korak="1">
+            <legend tabindex="-1"><span>Ko si</span> <small>Korak 1 od 2</small></legend>
+            <div class="polje"><label for="f-name">Ime i prezime</label><input id="f-name" name="name" type="text" autocomplete="name" maxlength="160" required placeholder="Kako se zoveš?"></div>
+            <div class="polje"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required placeholder="gde mogu da ti odgovorim"></div>
+            <div class="polje"><label for="f-city">Grad</label><input id="f-city" name="city" type="text" autocomplete="address-level2" maxlength="120" required placeholder="Odakle dolaziš?"></div>
+            <div class="polje"><label for="f-portfolio">Profil ili portfolio <span>(opciono)</span></label><input id="f-portfolio" name="portfolio" type="url" inputmode="url" autocomplete="url" maxlength="500" placeholder="https://instagram.com/tvojprofil"></div>
+            <div class="polje"><label for="f-role">Čime se trenutno baviš?</label><input id="f-role" name="role" type="text" maxlength="240" required placeholder="filmmaker, content creator, ekspert, biznis..."></div>
+            <div class="forma__red" data-samo-js><button class="dugme" type="button" data-dalje>Dalje</button></div>
+          </fieldset>
+          <fieldset data-korak="2">
+            <legend tabindex="-1"><span>Šta želiš da snimiš</span> <small>Korak 2 od 2</small></legend>
+            <div class="polje"><label for="f-blocker">Gde najviše zapinješ?</label><textarea id="f-blocker" name="blocker" rows="3" maxlength="3000" required placeholder="Na primer: svetlo, ideje, montaža ili previše vremena za jedan video."></textarea></div>
+            <div class="polje"><label for="f-goal">Šta želiš da postigneš?</label><textarea id="f-goal" name="goal" rows="3" maxlength="3000" required placeholder="Šta želiš da umeš da uradiš posle mentorstva?"></textarea></div>
+            <div class="polje polje--nivo" role="radiogroup" aria-labelledby="f-level">
+              <span class="polje__ime" id="f-level">Nivo iskustva</span>
+              <div class="nivo">
+                <label><input type="radio" name="level" value="Početnik" required><span>Početnik</span></label>
+                <label><input type="radio" name="level" value="Već radim projekte"><span>Već radim projekte</span></label>
+                <label><input type="radio" name="level" value="Napredni autor"><span>Napredni autor</span></label>
+              </div>
+            </div>
+            <div class="polje polje--saglasnost"><label><input type="checkbox" name="consent" required><span>Saglasan/na sam da Darko Riot koristi ove podatke za procenu prijave i kontakt o mentorstvu. Prijava ne znači automatski prijem.</span></label></div>
+            <div class="zamka" aria-hidden="true"><label for="f-website">Website</label><input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+            <div class="forma__red">
+              <button class="glavno" type="submit" disabled>Pošalji prvu prijavu</button>
+              <button class="tiho" type="button" data-nazad data-samo-js>Nazad</button>
+            </div>
+          </fieldset>
+          <noscript><p class="forma__poruka">Za slanje prijave potreban je uključen JavaScript.</p></noscript>
+        </form>
+        <div class="forma__poruka" data-poruka role="status" tabindex="-1" hidden></div>
+        <div class="forma__dno">
+          <p>Prijava je bez obaveze i bez uplate.</p>
+          <p>Podaci su dostupni samo Darku za obradu prijave. Za izmenu ili brisanje: <a href="mailto:darkoriotproduction@gmail.com">darkoriotproduction@gmail.com</a>.</p>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer class="podnozje" data-tema="tamna">
+    <p class="podnozje__veza"><a href="https://www.instagram.com/darkoriot/" target="_blank" rel="noopener">Instagram</a> <a href="https://www.youtube.com/@1na1saRiotom" target="_blank" rel="noopener">YouTube</a></p>
+    <a class="podnozje__znak" href="#top"><img src="./slike/znak.webp" width="160" height="164" alt="1na1 sa Riotom, nazad na početak" loading="lazy"></a>
+    <div class="podnozje__tekst">
+      <p>Video &amp; content mentorstvo<br>Riot studio, Kragujevac</p>
+      <p><a href="mailto:darkoriotproduction@gmail.com">darkoriotproduction@gmail.com</a></p>
+      <p>© 2026 Darko Riot</p>
+    </div>
+  </footer>
 </body>
 </html>

@@ -1,4 +1,4 @@
-import{e as x,a as c,s as $,b as h}from"./index-BQ5zAyMv.js";function C(r={}){const l=document.createElement("div");l.className="rz-debug",l.innerHTML=`
+import{e as x,a as c,s as $,b as h}from"./index-CE8qwnoF.js";function C(r={}){const l=document.createElement("div");l.className="rz-debug",l.innerHTML=`
     <div class="rz-debug__row"><b>FPS</b> <span data-k="fps">–</span> · <b>p95</b> <span data-k="p95">–</span> ms · <b>max</b> <span data-k="max">–</span> ms</div>
     <div class="rz-debug__row"><b>&gt;50ms</b> <span data-k="long">0</span> · <b>DPR</b> <span data-k="dpr">–</span> · <b>scene</b> <span data-k="scene">–</span></div>
     <div class="rz-debug__row"><b>draw</b> <span data-k="calls">–</span> · <b>tris</b> <span data-k="tris">–</span> · <b>prog</b> <span data-k="prog">–</span> · <b>tex</b> <span data-k="tex">–</span></div>
